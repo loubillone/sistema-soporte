@@ -8,12 +8,11 @@
   ],
   "tickets": [
     {
-      "id": 1,
-      "agenteId": 1,
       "titulo": "No puedo iniciar sesión",
-      "descripcion": "El sistema arroja error 403",
+      "descripcion": "El sistema arroja error 405",
       "prioridad": "Alta",
-      "estado": "Abierto"
+      "estado": "Abierto",
+      "id": 1
     }
   ],
   "respuestas": [
