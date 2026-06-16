@@ -25,4 +25,25 @@ const obtenerDatos = async () => {
   }
 };
 
+const agregarTicket = async () => {
+  try {
+    const titulo = document.getElementById("inputTitulo").value;
+    const descripcion = document.getElementById("inputDescripcion").value;
+    const prioridad = document.getElementById("inputPrioridad").value;
+    const estado = document.getElementById("inputEstado").value;
+
+    const datos = {
+      titulo,
+      descripcion,
+      prioridad,
+      estado,
+    };
+
+    const response = await axios.post("http://localhost:3000/tickets", datos);
+    obtenerDatos();
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 obtenerDatos();
