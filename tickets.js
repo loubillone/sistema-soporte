@@ -15,7 +15,7 @@ const obtenerDatos = async () => {
         <td>${ticket.estado}</td>
         <td>${ticket.agente}</td>
         <td><button class="btn btn-warning" id="btnEditar"><i class="fa-solid fa-edit"></i></button></td>
-        <td><button class="btn btn-danger" id="btnEliminar"><i class="fa-solid fa-trash"></i></button></td>
+        <td><button onclick="eliminarTicket(${ticket.id})" class="btn btn-danger" id="btnEliminar"><i class="fa-solid fa-trash"></i></button></td>
         
       `;
       tbody.appendChild(tr);
@@ -46,4 +46,12 @@ const agregarTicket = async () => {
   }
 };
 
+const eliminarTicket = async (id) => {
+  try {
+    const response = await axios.delete(`http://localhost:3000/tickets/${id}`);
+    obtenerDatos;
+  } catch (error) {
+    console.log(error);
+  }
+};
 obtenerDatos();
