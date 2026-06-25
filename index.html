@@ -3,12 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <title>Sistema de soporte</title>
   </head>
   <body>
@@ -16,6 +11,7 @@
 
     <main>
       <h1>SISTEMA DE SOPORTE Y TICKETS</h1>
+
       <!--FORMULARIO INGRESO DATOS TICKETS-->
       <div class="container">
         <div class="row mt-5">
@@ -63,7 +59,7 @@
               <button
                 onclick="agregarTicket()"
                 type="button"
-                id="btnAgregar"
+                id="btnAgregarTicket"
                 class="btn btn-primary"
               >
                 Agregar ticket
@@ -95,6 +91,29 @@
           </div>
         </div>
       </div>
+
+      <h2>Agentes</h2>
+
+      <input type="text" id="inputNombre" placeholder="Nombre" />
+      <input type="text" id="inputEspecialidad" placeholder="Especialidad" />
+      <button id="btnAgregar" class="btn btn-primary">Agregar agente</button>
+      <br>
+<div>
+  <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Especialidad</th>
+      <th scope="col">TICKETS</th>
+      <th scope="col"> Acciones </th>
+       
+  </thead>
+  <tbody id="tablaAgentes">
+  </tbody>
+</table>
+</div>
+
     </main>
 
     <footer></footer>
@@ -102,12 +121,10 @@
       src="https://kit.fontawesome.com/1debb76961.js"
       crossorigin="anonymous"
     ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="tickets.js"></script>
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://use.fontawesome.com/c2813ccf5b.js"></script>
   </body>
 </html>
