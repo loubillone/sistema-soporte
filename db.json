@@ -1,29 +1,28 @@
 {
   "agentes": [
     {
+      "id": 1,
       "nombre": "Diego Ramírez",
-      "especialidad": "Software",
-      "id": "1"
+      "especialidad": "Software"
     }
   ],
   "tickets": [
     {
+      "id": 1,
       "agenteId": 1,
       "titulo": "No puedo iniciar sesión",
-      "descripcion": "El sistema arroja error 405",
+      "descripcion": "El sistema arroja error 403",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "id": 1
+      "estado": "Abierto"
     }
   ],
   "respuestas": [
     {
-      "id": "1",
+      "id": 1,
       "ticketId": 1,
       "agenteId": 1,
       "texto": "Verificó credenciales y se resolvió",
       "fecha": "2025-06-15"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
