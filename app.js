@@ -1,17 +1,24 @@
 const obtenerAgentes = async () => {
   try {
-    const response = await axios.get("http://localhost:3000/agentes");
-    const agentes = response.data;
-    console.log(agentes);
+    const [respAgentes, respTickets] = await Promise.all([
+      axios.get("http://localhost:3000/agentes"),
+      axios.get("http://localhost:3000/tickets"),
+    ]);
+    const agentes = respAgentes.data;
+    const tickets = respTickets.data;
     const tbody = document.getElementById("tablaAgentes");
+    tbody.innerHTML = "";
 
     agentes.forEach((agente) => {
+      const cantidadTickets = tickets.filter(
+        (t) => t.agenteId === agente.id,
+      ).length;
       const tr = document.createElement("tr");
       tr.innerHTML = `
     <td>${agente.id}</td>
     <td>${agente.nombre}</td>
     <td>${agente.especialidad}</td>
-    <td> </td>
+    <td>${cantidadTickets}</td>
     <td>
       <button onclick="inputsEditar('${agente.id}', '${agente.nombre}', '${agente.especialidad}')" class="btn btn-warning">Editar</button>
       <button onclick="eliminarAgente('${agente.id}')" class="btn btn-danger">Eliminar</button>
@@ -19,9 +26,30 @@ const obtenerAgentes = async () => {
   `;
       tbody.appendChild(tr);
     });
+
+    llenarSelectAgentes(agentes);
   } catch (error) {
     console.error("Error al obtener agentes:", error);
   }
+};
+
+const llenarSelectAgentes = (agentes) => {
+  const selects = [
+    document.getElementById("inputAgenteTicket"),
+    document.getElementById("inputRespuestaAgenteId"),
+  ];
+  selects.forEach((select) => {
+    if (!select) return;
+    const valorActual = select.value;
+    select.innerHTML = "";
+    agentes.forEach((agente) => {
+      const option = document.createElement("option");
+      option.value = agente.id;
+      option.textContent = agente.nombre;
+      select.appendChild(option);
+    });
+    if (valorActual) select.value = valorActual;
+  });
 };
 
 const crearAgente = async () => {
@@ -42,8 +70,38 @@ const crearAgente = async () => {
 
 const eliminarAgente = async (id) => {
   try {
-    const response = await axios.delete(`http://localhost:3000/agentes/${id}`);
+    const agenteId = Number(id);
+
+    const [respTickets, respRespuestas] = await Promise.all([
+      axios.get("http://localhost:3000/tickets"),
+      axios.get("http://localhost:3000/respuestas"),
+    ]);
+
+    const ticketsDelAgente = respTickets.data.filter(
+      (t) => t.agenteId === agenteId,
+    );
+    const idsTicketsDelAgente = ticketsDelAgente.map((t) => t.id);
+
+    const respuestasABorrar = respRespuestas.data.filter(
+      (r) =>
+        r.agenteId === agenteId || idsTicketsDelAgente.includes(r.ticketId),
+    );
+
+    await Promise.all(
+      respuestasABorrar.map((r) =>
+        axios.delete(`http://localhost:3000/respuestas/${r.id}`),
+      ),
+    );
+    await Promise.all(
+      ticketsDelAgente.map((t) =>
+        axios.delete(`http://localhost:3000/tickets/${t.id}`),
+      ),
+    );
+    await axios.delete(`http://localhost:3000/agentes/${agenteId}`);
+
     obtenerAgentes();
+    obtenerDatos();
+    obtenerRespuestas();
   } catch (error) {
     console.log(error);
   }
@@ -73,6 +131,8 @@ const editarAgente = async () => {
       datos,
     );
     obtenerAgentes();
+    obtenerDatos();
+    obtenerRespuestas();
   } catch (error) {
     console.log(error);
   }

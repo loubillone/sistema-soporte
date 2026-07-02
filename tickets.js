@@ -2,12 +2,18 @@ let idEditar = null;
 
 const obtenerDatos = async () => {
   try {
-    const response = await axios.get("http://localhost:3000/tickets");
-    const datos = response.data;
+    const [respTickets, respAgentes] = await Promise.all([
+      axios.get("http://localhost:3000/tickets"),
+      axios.get("http://localhost:3000/agentes"),
+    ]);
+    const datos = respTickets.data;
+    const agentes = respAgentes.data;
     const tbody = document.getElementById("tablaTickets");
-    console.log(datos);
+    tbody.innerHTML = "";
 
     datos.forEach((ticket) => {
+      const agente = agentes.find((a) => a.id === ticket.agenteId);
+      const nombreAgente = agente ? agente.nombre : "Sin asignar";
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <th scope="row">${ticket.id}</th>
@@ -15,16 +21,32 @@ const obtenerDatos = async () => {
         <td>${ticket.descripcion}</td>
         <td>${ticket.prioridad}</td>
         <td>${ticket.estado}</td>
-        <td>${ticket.agenteId ?? ""}</td>
-        <td><button onclick="editarInputTicket(${ticket.id}, '${ticket.titulo}', '${ticket.descripcion}', '${ticket.prioridad}', '${ticket.estado}')" class="btn btn-warning" id="btnEditar"><i class="fa-solid fa-edit"></i></button></td>
+        <td>${nombreAgente}</td>
+        <td><button onclick="editarInputTicket(${ticket.id}, '${ticket.titulo}', '${ticket.descripcion}', '${ticket.prioridad}', '${ticket.estado}', ${ticket.agenteId})" class="btn btn-warning" id="btnEditar"><i class="fa-solid fa-edit"></i></button></td>
         <td><button onclick="eliminarTicket(${ticket.id})" class="btn btn-danger" id="btnEliminar"><i class="fa-solid fa-trash"></i></button></td>
         
       `;
       tbody.appendChild(tr);
     });
+
+    llenarSelectTickets(datos);
   } catch (error) {
     console.error("Error al obtener los datos:", error);
   }
+};
+
+const llenarSelectTickets = (tickets) => {
+  const select = document.getElementById("inputRespuestaTicketId");
+  if (!select) return;
+  const valorActual = select.value;
+  select.innerHTML = "";
+  tickets.forEach((ticket) => {
+    const option = document.createElement("option");
+    option.value = ticket.id;
+    option.textContent = `#${ticket.id} - ${ticket.titulo}`;
+    select.appendChild(option);
+  });
+  if (valorActual) select.value = valorActual;
 };
 
 const agregarTicket = async () => {
@@ -33,16 +55,20 @@ const agregarTicket = async () => {
     const descripcion = document.getElementById("inputDescripcion").value;
     const prioridad = document.getElementById("inputPrioridad").value;
     const estado = document.getElementById("inputEstado").value;
+    const agenteId = Number(document.getElementById("inputAgenteTicket").value);
 
     const datos = {
       titulo,
       descripcion,
       prioridad,
       estado,
+      agenteId,
     };
 
     const response = await axios.post("http://localhost:3000/tickets", datos);
     obtenerDatos();
+    obtenerAgentes();
+    obtenerRespuestas();
   } catch (error) {
     console.log(error);
   }
@@ -50,19 +76,42 @@ const agregarTicket = async () => {
 
 const eliminarTicket = async (id) => {
   try {
-    const response = await axios.delete(`http://localhost:3000/tickets/${id}`);
+    const ticketId = Number(id);
+    const respRespuestas = await axios.get(
+      "http://localhost:3000/respuestas",
+    );
+    const respuestasDelTicket = respRespuestas.data.filter(
+      (r) => r.ticketId === ticketId,
+    );
+    await Promise.all(
+      respuestasDelTicket.map((r) =>
+        axios.delete(`http://localhost:3000/respuestas/${r.id}`),
+      ),
+    );
+
+    await axios.delete(`http://localhost:3000/tickets/${ticketId}`);
     obtenerDatos();
+    obtenerAgentes();
+    obtenerRespuestas();
   } catch (error) {
     console.log(error);
   }
 };
 
-const editarInputTicket = async (id, titulo, descripcion, prioridad, estado) => {
+const editarInputTicket = async (
+  id,
+  titulo,
+  descripcion,
+  prioridad,
+  estado,
+  agenteId,
+) => {
   idEditar = id;
   document.getElementById("inputTitulo").value = titulo;
   document.getElementById("inputDescripcion").value = descripcion;
   document.getElementById("inputPrioridad").value = prioridad;
   document.getElementById("inputEstado").value = estado;
+  document.getElementById("inputAgenteTicket").value = agenteId;
   const btn = document.getElementById("btnAgregarTicket");
   btn.textContent = "Actualizar ticket";
   btn.onclick = editarTicket;
@@ -74,6 +123,7 @@ const editarTicket = async () => {
     const descripcion = document.getElementById("inputDescripcion").value;
     const prioridad = document.getElementById("inputPrioridad").value;
     const estado = document.getElementById("inputEstado").value;
+    const agenteId = Number(document.getElementById("inputAgenteTicket").value);
     const btn = document.getElementById("btnAgregarTicket");
     btn.textContent = "Agregar ticket";
     btn.onclick = agregarTicket;
@@ -83,13 +133,16 @@ const editarTicket = async () => {
       descripcion,
       prioridad,
       estado,
+      agenteId,
     };
 
-    const response = await axios.put(
+    const response = await axios.patch(
       `http://localhost:3000/tickets/${idEditar}`,
       datos,
     );
     obtenerDatos();
+    obtenerAgentes();
+    obtenerRespuestas();
   } catch (error) {
     console.log(error);
   }
