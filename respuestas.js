@@ -2,19 +2,27 @@ let idEditarRespuesta = null;
 
 const obtenerRespuestas = async () => {
   try {
-    const response = await axios.get(
-      "http://localhost:3000/respuestas?_sort=id&_order=desc",
-    );
-    const respuestas = response.data;
+    const [respRespuestas, respTickets, respAgentes] = await Promise.all([
+      axios.get("http://localhost:3000/respuestas?_sort=id&_order=desc"),
+      axios.get("http://localhost:3000/tickets"),
+      axios.get("http://localhost:3000/agentes"),
+    ]);
+    const respuestas = respRespuestas.data;
+    const tickets = respTickets.data;
+    const agentes = respAgentes.data;
     const tbody = document.getElementById("tablaRespuestas");
     tbody.innerHTML = "";
 
     respuestas.forEach((respuesta) => {
+      const ticket = tickets.find((t) => t.id === respuesta.ticketId);
+      const agente = agentes.find((a) => a.id === respuesta.agenteId);
+      const tituloTicket = ticket ? ticket.titulo : "—";
+      const nombreAgente = agente ? agente.nombre : "—";
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <th scope="row">${respuesta.id}</th>
-        <td>${respuesta.ticketId}</td>
-        <td>${respuesta.agenteId}</td>
+        <td>${tituloTicket}</td>
+        <td>${nombreAgente}</td>
         <td>${respuesta.texto}</td>
         <td>${respuesta.fecha}</td>
         <td><button onclick="editarInputRespuesta(${respuesta.id}, '${respuesta.texto}')" class="btn btn-warning"><i class="fa-solid fa-edit"></i></button></td>
@@ -92,8 +100,6 @@ const eliminarRespuesta = async (id) => {
 };
 
 const limpiarInputsRespuesta = () => {
-  document.getElementById("inputRespuestaTicketId").value = "";
-  document.getElementById("inputRespuestaAgenteId").value = "";
   document.getElementById("inputRespuestaTexto").value = "";
 };
 

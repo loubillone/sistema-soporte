@@ -18,11 +18,11 @@
   ],
   "respuestas": [
     {
-      "id": 1,
       "ticketId": 1,
       "agenteId": 1,
-      "texto": "Verificó credenciales y se resolvió",
-      "fecha": "2025-06-15"
+      "texto": "Se verifica y resuelve",
+      "fecha": "2/7/2026",
+      "id": 1
     }
   ]
 }

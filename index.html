@@ -39,21 +39,23 @@
               </div>
               <div class="mb-3">
                 <label for="inputPrioridad" class="form-label">Prioridad</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="inputPrioridad"
-                  aria-describedby="emailHelp"
-                />
+                <select class="form-select" id="inputPrioridad">
+                  <option value="Baja">Baja</option>
+                  <option value="Media">Media</option>
+                  <option value="Alta">Alta</option>
+                </select>
               </div>
               <div class="mb-3">
                 <label for="inputEstado" class="form-label">Estado</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  id="inputEstado"
-                  aria-describedby="emailHelp"
-                />
+                <select class="form-select" id="inputEstado">
+                  <option value="Abierto">Abierto</option>
+                  <option value="En proceso">En proceso</option>
+                  <option value="Cerrado">Cerrado</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="inputAgenteTicket" class="form-label">Agente</label>
+                <select class="form-select" id="inputAgenteTicket"></select>
               </div>
 
               <button
@@ -121,12 +123,12 @@
         <div class="row">
           <div class="col col-md-6">
             <div class="mb-3">
-              <label for="inputRespuestaTicketId" class="form-label">Ticket ID</label>
-              <input type="number" class="form-control" id="inputRespuestaTicketId" />
+              <label for="inputRespuestaTicketId" class="form-label">Ticket</label>
+              <select class="form-select" id="inputRespuestaTicketId"></select>
             </div>
             <div class="mb-3">
-              <label for="inputRespuestaAgenteId" class="form-label">Agente ID</label>
-              <input type="number" class="form-control" id="inputRespuestaAgenteId" />
+              <label for="inputRespuestaAgenteId" class="form-label">Agente</label>
+              <select class="form-select" id="inputRespuestaAgenteId"></select>
             </div>
             <div class="mb-3">
               <label for="inputRespuestaTexto" class="form-label">Texto</label>
@@ -149,8 +151,8 @@
               <thead>
                 <tr>
                   <th scope="col">ID</th>
-                  <th scope="col">Ticket ID</th>
-                  <th scope="col">Agente ID</th>
+                  <th scope="col">Ticket</th>
+                  <th scope="col">Agente</th>
                   <th scope="col">Texto</th>
                   <th scope="col">Fecha</th>
                   <th scope="col">Editar</th>
