@@ -70,16 +70,23 @@ const editarInputRespuesta = (id, texto) => {
 const editarRespuesta = async () => {
   try {
     const texto = document.getElementById("inputRespuestaTexto").value;
+    const nuevoEstado = document.getElementById("inputRespuestaEstado").value;
+    const fecha = new Date().toLocaleDateString();
     const btn = document.getElementById("btnAgregarRespuesta");
     btn.textContent = "Agregar respuesta";
     btn.onclick = agregarRespuesta;
 
-    const datos = { texto };
+    const datos = { ticketId, agenteId, texto, fecha };
+    await axios.post("http://localhost:3000/respuestas", datos);
 
-    const response = await axios.patch(
-      `http://localhost:3000/respuestas/${idEditarRespuesta}`,
-      datos,
-    );
+    // Actualiza el estado del ticket asociado
+    await axios.patch(`http://localhost:3000/tickets/${ticketId}`, {
+      estado: nuevoEstado,
+    });
+    // const response = await axios.patch(
+    //   `http://localhost:3000/respuestas/${idEditarRespuesta}`,
+    //   datos,
+    // );
     idEditarRespuesta = null;
     limpiarInputsRespuesta();
     obtenerRespuestas();

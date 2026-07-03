@@ -4,6 +4,11 @@
       "id": 1,
       "nombre": "Diego Ramírez",
       "especialidad": "Software"
+    },
+    {
+      "nombre": "pablo perez",
+      "especialidad": "tecnico",
+      "id": 2
     }
   ],
   "tickets": [
@@ -14,6 +19,14 @@
       "descripcion": "El sistema arroja error 403",
       "prioridad": "Alta",
       "estado": "Abierto"
+    },
+    {
+      "titulo": "no coneccion internet",
+      "descripcion": "mode luz roja",
+      "prioridad": "Baja",
+      "estado": "Abierto",
+      "agenteId": 2,
+      "id": 2
     }
   ],
   "respuestas": [
@@ -23,6 +36,13 @@
       "texto": "Se verifica y resuelve",
       "fecha": "2/7/2026",
       "id": 1
+    },
+    {
+      "ticketId": 2,
+      "agenteId": 2,
+      "texto": "resuelvo problema modem conecta correctamente",
+      "fecha": "3/7/2026",
+      "id": 2
     }
   ]
 }

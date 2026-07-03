@@ -124,7 +124,7 @@ const editarAgente = async () => {
     btn.onclick = crearAgente;
     const datos = { nombre, especialidad };
 
-    const response = await axios.put(
+    const response = await axios.patch(
       `http://localhost:3000/agentes/${IdEditar}`,
       datos,
     );
