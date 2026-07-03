@@ -526,16 +526,16 @@ main > .container.mt-5:nth-of-type(2) {
 }
 
 .badge-abierto {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--success-soft);
+  color: var(--success);
 }
 .badge-en-proceso {
   background: var(--warning-soft);
   color: var(--warning);
 }
 .badge-cerrado {
-  background: rgba(148, 156, 173, 0.14);
-  color: var(--text-muted);
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 /* =========================== HEADER / FOOTER =========================== */

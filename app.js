@@ -48,6 +48,9 @@ const llenarSelectAgentes = (agentes) => {
     });
     if (valorActual) select.value = valorActual;
   });
+  if (typeof actualizarAgenteDeRespuesta === "function") {
+    actualizarAgenteDeRespuesta();
+  }
 };
 
 const crearAgente = async () => {
