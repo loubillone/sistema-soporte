@@ -19,10 +19,8 @@ const obtenerAgentes = async () => {
     <td>${agente.nombre}</td>
     <td>${agente.especialidad}</td>
     <td>${cantidadTickets}</td>
-    <td>
-      <button onclick="inputsEditar('${agente.id}', '${agente.nombre}', '${agente.especialidad}')" class="btn btn-warning">Editar</button>
-      <button onclick="eliminarAgente('${agente.id}')" class="btn btn-danger">Eliminar</button>
-    </td>
+    <td><button onclick="inputsEditar('${agente.id}', '${agente.nombre}', '${agente.especialidad}')" class="btn btn-warning"><i class="fa-solid fa-edit"></i></button></td>
+    <td><button onclick="eliminarAgente('${agente.id}')" class="btn btn-danger"><i class="fa-solid fa-trash"></i></button></td>
   `;
       tbody.appendChild(tr);
     });

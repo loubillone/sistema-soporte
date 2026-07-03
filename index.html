@@ -18,6 +18,17 @@
     <main>
       <h1>SISTEMA DE SOPORTE Y TICKETS</h1>
 
+      <!--ACCESOS DIRECTOS-->
+      <div class="container">
+        <div class="row mt-4">
+          <div class="col d-flex flex-wrap gap-2 justify-content-center">
+            <a href="#seccionTickets" class="btn btn-primary">Tickets</a>
+            <a href="#seccionAgentes" class="btn btn-primary">Agentes</a>
+            <a href="#seccionRespuestas" class="btn btn-primary">Respuestas</a>
+          </div>
+        </div>
+      </div>
+
       <!--FORMULARIO INGRESO DATOS TICKETS-->
       <div class="container">
         <div class="row mt-5">
@@ -78,7 +89,7 @@
       </div>
 
       <!--TABLA TICKETS-->
-      <div class="container mt-5">
+      <div id="seccionTickets" class="container mt-5">
         <div class="row">
           <div class="col">
             <table class="table">
@@ -100,7 +111,7 @@
         </div>
       </div>
 
-      <h2>Agentes</h2>
+      <h2 id="seccionAgentes">Agentes</h2>
 
       <input type="text" id="inputNombre" placeholder="Nombre" />
       <input type="text" id="inputEspecialidad" placeholder="Especialidad" />
@@ -114,7 +125,8 @@
               <th scope="col">Nombre</th>
               <th scope="col">Especialidad</th>
               <th scope="col">TICKETS</th>
-              <th scope="col">Acciones</th>
+              <th scope="col">Editar</th>
+              <th scope="col">Eliminar</th>
             </tr>
           </thead>
           <tbody id="tablaAgentes"></tbody>
@@ -122,7 +134,7 @@
       </div>
 
       <!--SECCIÓN RESPUESTAS-->
-      <h2 class="mt-5">Respuestas</h2>
+      <h2 id="seccionRespuestas" class="mt-5">Respuestas</h2>
 
       <div class="container">
         <div class="row">
