@@ -1,4 +1,9 @@
 let idEditar = null;
+const claseBadgePrioridad = (prioridad) =>
+  `badge-prioridad badge-${prioridad.toLowerCase()}`;
+
+const claseBadgeEstado = (estado) =>
+  `badge-estado badge-${estado.toLowerCase().replace(/\s+/g, "-")}`;
 
 const obtenerDatos = async () => {
   try {
@@ -77,9 +82,7 @@ const agregarTicket = async () => {
 const eliminarTicket = async (id) => {
   try {
     const ticketId = Number(id);
-    const respRespuestas = await axios.get(
-      "http://localhost:3000/respuestas",
-    );
+    const respRespuestas = await axios.get("http://localhost:3000/respuestas");
     const respuestasDelTicket = respRespuestas.data.filter(
       (r) => r.ticketId === ticketId,
     );

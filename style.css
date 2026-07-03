@@ -1,0 +1,597 @@
+/* =========================================================
+   MESA DE AYUDA — Sistema de Soporte y Tickets
+   Dashboard oscuro tipo panel de control / dispatch board
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #0c0f14;
+  --bg-soft: #10141b;
+  --surface: #151a22;
+  --surface-2: #1b212b;
+  --surface-3: #212836;
+  --border: #262e3b;
+  --border-soft: #1c222c;
+
+  --text: #eef1f6;
+  --text-muted: #929cad;
+  --text-faint: #5e6879;
+
+  --accent: #5b8cff;
+  --accent-hover: #7ba3ff;
+  --accent-ink: #071022;
+  --accent-soft: rgba(91, 140, 255, 0.14);
+  --accent-glow: rgba(91, 140, 255, 0.25);
+
+  --danger: #f2555c;
+  --danger-soft: rgba(242, 85, 92, 0.14);
+  --warning: #ffb020;
+  --warning-soft: rgba(255, 176, 32, 0.14);
+  --success: #3ecf8e;
+  --success-soft: rgba(62, 207, 142, 0.14);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 48px -16px rgba(0, 0, 0, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================== BASE / FONDO =========================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(
+      1100px 520px at 12% -8%,
+      rgba(91, 140, 255, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 480px at 100% 0%,
+      rgba(62, 207, 142, 0.05),
+      transparent 55%
+    ),
+    var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding-bottom: 80px;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+/* =========================== HEADER (barra superior) =========================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(12, 15, 20, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+header::before {
+  content: "";
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+header::after {
+  content: "◈ MESA DE AYUDA";
+  display: block;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+/* =========================== TÍTULO PRINCIPAL =========================== */
+
+main > h1 {
+  text-align: left;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 44px 0 8px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-soft);
+  position: relative;
+}
+
+main > h1::before {
+  content: "PANEL DE SOPORTE";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+main > h1::after {
+  content: "Gestión de tickets, agentes y respuestas en tiempo real";
+  display: block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 8px;
+  border: none;
+  letter-spacing: normal;
+}
+
+/* Subtítulos de sección */
+h2 {
+  font-size: 21px;
+  font-weight: 600;
+  margin-top: 68px;
+  margin-bottom: 22px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h2::before {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 9px;
+  box-shadow: var(--shadow-sm);
+}
+h2:nth-of-type(1)::before {
+  content: "02 / AGENTES";
+}
+h2:nth-of-type(2)::before {
+  content: "03 / RESPUESTAS";
+}
+
+/* =========================== PANELES (contenedores con profundidad) =========================== */
+
+.container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background: linear-gradient(180deg, var(--surface), var(--surface) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  padding: 26px !important;
+  margin-bottom: 8px;
+}
+
+.row.mt-5 {
+  margin-top: 0 !important;
+}
+.row.mt-4 {
+  margin-top: 26px !important;
+}
+
+/* Separación visual entre el formulario de ticket y su tabla,
+   que viven en contenedores .container distintos */
+main > .container.mt-5:nth-of-type(2) {
+  margin-top: 32px !important;
+}
+
+/* =========================== FORMULARIOS =========================== */
+
+.form-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+  display: block;
+}
+
+.form-control,
+.form-select {
+  background: var(--bg-soft) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 11px 13px !important;
+  font-size: 14px !important;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+.form-control::placeholder {
+  color: var(--text-faint) !important;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: var(--bg-soft) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+  color: var(--text) !important;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%235b8cff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2 5l6 6 6-6'/%3E%3C/svg%3E") !important;
+}
+.form-select option {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.mb-3 {
+  margin-bottom: 18px !important;
+}
+
+/* Botón de submit, ancho completo dentro del panel del form */
+#btnAgregarTicket,
+#btnAgregarRespuesta {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* =========================== TOOLBAR DE AGENTES =========================== */
+/* Inputs sueltos + botón, sin wrapper en el HTML original:
+   los transformamos en una tira compacta con misma altura */
+
+#inputNombre,
+#inputEspecialidad {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 14px;
+  margin: 0 10px 14px 0;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  min-width: 220px;
+}
+#inputNombre::placeholder,
+#inputEspecialidad::placeholder {
+  color: var(--text-faint);
+}
+#inputNombre:focus,
+#inputEspecialidad:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#btnAgregar {
+  margin-bottom: 14px;
+}
+
+/* =========================== BOTONES =========================== */
+
+.btn {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease !important;
+  border: 1px solid transparent !important;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  padding: 12px 22px !important;
+  box-shadow: 0 6px 18px -6px var(--accent-glow);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: 0 10px 24px -6px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-warning {
+  background: var(--surface-3) !important;
+  border-color: var(--border) !important;
+  color: var(--warning) !important;
+  padding: 7px 12px !important;
+}
+.btn-warning:hover {
+  background: var(--warning-soft) !important;
+  border-color: var(--warning) !important;
+  color: var(--warning) !important;
+}
+
+.btn-danger {
+  background: var(--surface-3) !important;
+  border-color: var(--border) !important;
+  color: var(--danger) !important;
+  padding: 7px 12px !important;
+}
+.btn-danger:hover {
+  background: var(--danger-soft) !important;
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+.btn-sm {
+  font-size: 12px !important;
+  padding: 6px 10px !important;
+}
+
+.fa,
+.fas,
+.far,
+.fab {
+  font-size: 12.5px;
+}
+
+/* =========================== TABLAS =========================== */
+
+.table {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--text) !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  margin-bottom: 0 !important;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+}
+
+.table > :not(caption) > * > * {
+  background: transparent !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+.table thead th {
+  background: var(--surface-3) !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 13px 16px !important;
+  white-space: nowrap;
+}
+
+.table tbody td,
+.table tbody th {
+  border: none !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  padding: 14px 16px !important;
+  font-size: 13.5px;
+  vertical-align: middle;
+  position: relative;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+  border-bottom: none !important;
+}
+
+.table tbody tr {
+  transition: background 0.12s ease;
+}
+.table tbody tr:hover {
+  background: var(--surface-3) !important;
+}
+.table tbody tr:hover td:first-child::before,
+.table tbody tr:hover th:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+/* ID de fila en estilo "talonario" */
+.table tbody td:first-child,
+.table tbody th[scope="row"] {
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+/* Celda de descripción: que no se desborde */
+#tablaTickets td:nth-child(3) {
+  max-width: 240px;
+  color: var(--text-muted) !important;
+}
+
+/* Celda "TICKETS" (contador) en agentes, resaltada */
+#tablaAgentes td:nth-child(4) {
+  font-family: var(--font-mono) !important;
+  color: var(--text);
+  font-weight: 600;
+}
+
+#tablaAgentes td:last-child,
+#tablaTickets td:last-child,
+#tablaTickets td:nth-last-child(2),
+#tablaRespuestas td:last-child,
+#tablaRespuestas td:nth-last-child(2) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =========================== BADGES (prioridad / estado) =========================== */
+/* Aplicados automáticamente por tickets.js sobre prioridad y estado */
+
+.badge-prioridad,
+.badge-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.badge-prioridad::before,
+.badge-estado::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badge-alta {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.badge-media {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.badge-baja {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge-abierto {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.badge-en-proceso {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.badge-cerrado {
+  background: rgba(148, 156, 173, 0.14);
+  color: var(--text-muted);
+}
+
+/* =========================== HEADER / FOOTER =========================== */
+
+footer {
+  max-width: 1180px;
+  margin: 60px auto 0;
+  padding: 20px 28px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-faint);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+/* =========================== SCROLLBAR =========================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* =========================== RESPONSIVE =========================== */
+
+@media (max-width: 768px) {
+  main {
+    padding: 0 16px;
+  }
+  main > h1 {
+    font-size: 25px;
+  }
+  .container {
+    padding: 18px !important;
+  }
+  #inputNombre,
+  #inputEspecialidad {
+    width: 100%;
+    margin-right: 0;
+  }
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Accesibilidad */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
