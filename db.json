@@ -9,6 +9,11 @@
       "nombre": "pablo perez",
       "especialidad": "tecnico",
       "id": 2
+    },
+    {
+      "nombre": "Ana Paula Franco",
+      "especialidad": "Tec IT",
+      "id": 3
     }
   ],
   "tickets": [
@@ -18,15 +23,23 @@
       "titulo": "No puedo iniciar sesión",
       "descripcion": "El sistema arroja error 403",
       "prioridad": "Alta",
-      "estado": "Abierto"
+      "estado": "Cerrado"
     },
     {
-      "titulo": "no coneccion internet",
-      "descripcion": "mode luz roja",
-      "prioridad": "Baja",
-      "estado": "Abierto",
-      "agenteId": 2,
+      "titulo": "No se envian sus mails",
+      "descripcion": "El sistema arroja error 401",
+      "prioridad": "Media",
+      "estado": "Cerrado",
+      "agenteId": 3,
       "id": 2
+    },
+    {
+      "titulo": "Tel sin tono",
+      "descripcion": "sin tono",
+      "prioridad": "Media",
+      "estado": "En proceso",
+      "agenteId": 2,
+      "id": 3
     }
   ],
   "respuestas": [
@@ -39,10 +52,17 @@
     },
     {
       "ticketId": 2,
-      "agenteId": 2,
-      "texto": "resuelvo problema modem conecta correctamente",
+      "agenteId": 3,
+      "texto": "estoy trabajando",
       "fecha": "3/7/2026",
       "id": 2
+    },
+    {
+      "ticketId": 3,
+      "agenteId": 2,
+      "texto": "se envía cuadrilla",
+      "fecha": "3/7/2026",
+      "id": 3
     }
   ]
 }
